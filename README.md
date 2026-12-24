@@ -68,7 +68,7 @@ The speech part is a library, so you can use it in your own Rust project. [`exam
 cargo run --release --example say -- dist/models af_heart "Hello there." hello.wav
 ```
 
-To check a change without making noise, run `cargo test` and then `dist/Aloud.app/Contents/MacOS/Aloud --self-test /tmp`. The self-test reads a text through the real app, muted, and saves pictures of the panel.
+To check a change without making noise, run `cargo test` and then `dist/Aloud.app/Contents/MacOS/Aloud --self-test /tmp`. The self-test reads a text through the real app, muted, checks that every sample of the voice reaches the speakers, and saves pictures of the panel.
 
 ## Thanks
 

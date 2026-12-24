@@ -1,5 +1,6 @@
 //! `Aloud --self-test FOLDER` drives the real app without a sound: it reads a
-//! text, pauses, skips, and goes back, and leaves pictures of the panel.
+//! text, compares what went to the speakers with the voice sample by sample,
+//! pauses, skips, and goes back, and leaves pictures of the panel.
 
 use std::path::PathBuf;
 use std::thread;
@@ -18,6 +19,21 @@ pub fn start(folder: PathBuf) {
         }
         std::process::exit(failed.is_err() as i32);
     });
+}
+
+/// Every sample made must have reached the speakers, in order, with nothing in
+/// between. Returns how many did.
+fn compare(recorded: &[f32], made: &[f32]) -> Result<usize, String> {
+    let first = |samples: &[f32]| samples.iter().position(|s| s.abs() > 0.001).ok_or("only silence");
+    let (recorded, made) = (&recorded[first(recorded)?..], &made[first(made)?..]);
+    let count = recorded.len().min(made.len());
+    if count < 3 * 24_000 {
+        return Err(format!("only {count} samples were recorded"));
+    }
+    match (0..count).find(|&i| (recorded[i] - made[i]).abs() > 0.0005) {
+        Some(at) => Err(format!("the sound breaks after {:.3} s", at as f32 / 24_000.0)),
+        None => Ok(count),
+    }
 }
 
 fn steps(folder: &std::path::Path) -> Result<(), String> {
@@ -42,14 +58,21 @@ fn steps(folder: &std::path::Path) -> Result<(), String> {
 
     until("models ready", 600, &|| on_main_wait(|s| s.is_ready()) == Some(true))?;
     println!("since launch: {:.1} s", start.elapsed().as_secs_f32());
-    on_main_wait(|s| {
+    let tape = on_main_wait(|s| {
         s.player().mute();
-        s.read(TEXT)
-    });
+        s.player().set_pace(1.0);
+        let tape = s.player().record();
+        s.read(TEXT);
+        tape
+    })
+    .ok_or("the app is not there")?;
     until("first sound", 20, &|| progress().is_some_and(|p| p.1 > 0))?;
     until("second sentence", 20, &|| progress().is_some_and(|p| p.0 == 1))?;
     thread::sleep(Duration::from_millis(3500));
     picture("reading.png")?;
+    let made = on_main_wait(|s| s.player().samples()).unwrap_or_default();
+    let recorded = tape.lock().unwrap().clone();
+    println!("sound is whole: {:.1} s compared", compare(&recorded, &made)? as f32 / 24_000.0);
 
     on_main_wait(|s| s.play_pause());
     thread::sleep(Duration::from_millis(300));

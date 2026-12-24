@@ -439,7 +439,7 @@ impl State {
 
     /// Everything made so far is dropped, and making starts at sentence `from`.
     fn begin(&mut self, sentences: Vec<Sentence>, from: usize) {
-        self.player.clear();
+        self.player.clear(sentences.len());
         let id = self.newest.fetch_add(1, Ordering::Relaxed) + 1;
         let takes = sentences.iter().map(|_| None).collect();
         self.reading = Some(Reading { id, sentences, takes, next: from, asked: false, current: from, paused: false });
@@ -589,7 +589,7 @@ impl State {
         self.reading = None;
         self.message_until = None;
         self.player.stop();
-        self.player.clear();
+        self.player.clear(0);
         self.panel.hide();
         self.show_icon();
     }
