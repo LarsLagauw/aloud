@@ -1,0 +1,32 @@
+[package]
+name = "aloud"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.92"
+license = "Apache-2.0"
+description = "Select text in any Mac app and hear it read aloud. Kokoro on the Neural Engine, fully offline."
+
+[dependencies]
+block2 = "0.6"
+dispatch2 = "0.3"
+half = "2"
+misaki-rs = { version = "0.12", default-features = false, features = ["silver", "gb"] }
+objc2 = "0.6"
+objc2-app-kit = "0.3"
+objc2-avf-audio = "0.3"
+objc2-core-audio-types = "0.3"
+objc2-core-foundation = "0.3"
+objc2-core-ml = "0.3"
+objc2-foundation = "0.3"
+objc2-quartz-core = "0.3"
+objc2-service-management = "0.3"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 4
+# build.sh strips the app itself. Letting Rust do it breaks procedural macros
+# when the minimum is macOS 15.
+strip = false
