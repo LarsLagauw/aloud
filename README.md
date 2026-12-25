@@ -1,6 +1,10 @@
-# Aloud
+# Aloud: read selected text aloud on your Mac
 
-**Select text in any Mac app, press a shortcut, and hear it read aloud.** Natural voices, completely offline, free and open source.
+**Select text in any Mac app, press a shortcut, and hear it read aloud.** Text to speech with natural voices, completely offline, free and open source.
+
+**Made for Macs with Apple silicon (ARM): M1 or later, macOS 15 or later.** It does not run on Intel Macs, Windows or Linux.
+
+**[Download Aloud for Mac](https://github.com/LarsLagauw/aloud/releases/latest)**
 
 ![Aloud's panel, filling in the words of a sentence as they are spoken](docs/panel.png)
 
@@ -9,17 +13,19 @@
 - **Works everywhere.** Browsers, PDFs, mail, notes, chat: if you can select it, Aloud can read it.
 - **Starts at once.** The first words come about a quarter of a second after you ask, however long the text is.
 - **Stays on your Mac.** There is no account and no server. Aloud contains no code that connects to the internet.
-- **Easy on your Mac.** The [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) voice model runs on the Neural Engine, so your processor and graphics stay free. When it is not reading, it uses no processor time.
+- **Easy on your Mac.** The [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) voice model runs on the Neural Engine that every Apple silicon Mac has, so your processor and graphics stay free. When it is not reading, it uses no processor time.
 - **Follow along.** A small glass panel fills in each word as it is spoken. Pause, skip a sentence, or go back.
 - **28 voices**, American and British, at 0.8 to 2 times the normal speed.
+
+It is handy for long articles, for hearing mistakes in your own writing, and when reading is tiring or difficult, for example with dyslexia.
 
 Aloud reads English. Other languages come out wrong.
 
 ## Install
 
-You need a Mac with Apple silicon (M1 or later) and macOS 15 or later.
+You need a Mac with Apple silicon (M1 or later) and macOS 15 or later. To check, open the Apple menu and choose **About This Mac**: it should say Apple M1, M2 or another M chip, not Intel.
 
-1. Download `Aloud.zip` from the [latest release](https://github.com/LarsLagauw/aloud/releases/latest) and unzip it.
+1. Download `Aloud-mac-arm64.zip` from the [latest release](https://github.com/LarsLagauw/aloud/releases/latest) and unzip it.
 2. Move **Aloud** to your Applications folder and open it.
 3. macOS will say it cannot check the app, because it is not notarized by Apple. Go to **System Settings → Privacy & Security**, scroll down and click **Open Anyway**.
 
@@ -47,7 +53,7 @@ This downloads the models (443 MB, each file checked against a known checksum) a
 
 ## How it works
 
-Aloud is written in Rust and talks to macOS directly.
+Aloud is written in Rust for Apple silicon (`aarch64-apple-darwin`) and talks to macOS directly.
 
 | File | What it does |
 | --- | --- |

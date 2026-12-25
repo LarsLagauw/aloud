@@ -1,5 +1,5 @@
 #!/bin/zsh
-# Builds dist/Aloud.app. Needs Rust and Apple's command line tools, not Xcode.
+# Builds dist/Aloud.app, for Macs with Apple silicon. Needs Rust and Apple's command line tools, not Xcode.
 # SIGN="Name of a certificate" signs with that; otherwise the app is signed ad hoc.
 set -e
 cd "$(dirname "$0")"
@@ -33,6 +33,6 @@ codesign --verify --strict "$app"
 echo "Built $app ($(du -sh "$app" | cut -f1 | tr -d ' '))"
 
 if [[ "$1" == zip ]]; then
-  ditto -c -k --keepParent "$app" dist/Aloud.zip
-  echo "Built dist/Aloud.zip ($(du -h dist/Aloud.zip | cut -f1 | tr -d ' '))"
+  ditto -c -k --keepParent "$app" dist/Aloud-mac-arm64.zip
+  echo "Built dist/Aloud-mac-arm64.zip ($(du -h dist/Aloud-mac-arm64.zip | cut -f1 | tr -d ' '))"
 fi

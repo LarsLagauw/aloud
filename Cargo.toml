@@ -4,7 +4,10 @@ version = "0.1.1"
 edition = "2024"
 rust-version = "1.92"
 license = "Apache-2.0"
-description = "Select text in any Mac app and hear it read aloud. Kokoro on the Neural Engine, fully offline."
+description = "Read selected text aloud in any Mac app: offline text to speech for Apple silicon, with Kokoro on the Neural Engine."
+repository = "https://github.com/LarsLagauw/aloud"
+keywords = ["tts", "text-to-speech", "kokoro", "macos", "apple-silicon"]
+categories = ["accessibility", "multimedia::audio"]
 
 [dependencies]
 block2 = "0.6"
